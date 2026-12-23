@@ -17,36 +17,37 @@ Gpio getWarningLedPin() {
 
 // board-specific configuration setup
 static void customBoardDefaultConfiguration() {
-    // engineConfiguration->injectionPins[0] = Gpio::F13;
-    // engineConfiguration->ignitionPins[0] = Gpio::E15;
+	// Staged fuel injectors (MCU_INJ1 = PD8, MCU_INJ2 = PB15)
+	engineConfiguration->injectionPins[0] = Gpio::D8;
+	engineConfiguration->injectionPins[1] = Gpio::B15;
 
-//   engineConfiguration->triggerInputPins[0] = Gpio::B1;
-//	engineConfiguration->triggerInputPins[1] = Gpio::Unassigned;
+	// Ignition (MCU_IGN1 = PE15)
+	engineConfiguration->ignitionPins[0] = Gpio::E15;
 
-//	engineConfiguration->map.sensor.hwChannel = EFI_ADC_3;
+	// Trigger / Speed (MCU_CKP = PD3, MCU_SPD = PD4)
+	engineConfiguration->triggerInputPins[0] = Gpio::D3;
+	engineConfiguration->triggerInputPins[1] = Gpio::D4;
 
-//	engineConfiguration->clt.adcChannel = EFI_ADC_1;
+	// Core outputs (MCU_FUELPUMP = PC8, MCU_MAIN_RELAY = PE8, MCU_IDLE = PB13)
+	engineConfiguration->fuelPumpPin = Gpio::C8;
+	engineConfiguration->mainRelayPin = Gpio::E8;
+	engineConfiguration->idle.solenoidPin = Gpio::B13;
 
-//	engineConfiguration->iat.adcChannel = EFI_ADC_2;
+	// Analog inputs (ADC1: PA0=MAP, PA1=O2, PA2=VBATT, PA3=TPS, PA4=EOT, PA5=IAT)
+	engineConfiguration->map.sensor.hwChannel = EFI_ADC_0;
+	engineConfiguration->afr.hwChannel = EFI_ADC_1;
+	engineConfiguration->vbattAdcChannel = EFI_ADC_2;
+	engineConfiguration->tps1_1AdcChannel = EFI_ADC_3;
+	engineConfiguration->clt.adcChannel = EFI_ADC_4;
+	engineConfiguration->iat.adcChannel = EFI_ADC_5;
 
-
-    	// 5.6k high side/10k low side = 1.56 ratio divider
-  //  	engineConfiguration->analogInputDividerCoefficient = 1.56f;
-
-    	// 6.34k high side/ 1k low side
-//    	engineConfiguration->vbattDividerCoeff = (6.34 + 1) / 1;
-
-//	engineConfiguration->adcVcc = 3.3f;
-
-//	engineConfiguration->clt.config.bias_resistor = 2490;
-//	engineConfiguration->iat.config.bias_resistor = 2490;
-
-
-	// Battery sense on PA0
-//	engineConfiguration->vbattAdcChannel = EFI_ADC_0;
+	// Reference & bias (sesuaikan dengan divider fisik di skematik!)
+	engineConfiguration->adcVcc = 3.3f;
+	engineConfiguration->clt.config.bias_resistor = 2490;
+	engineConfiguration->iat.config.bias_resistor = 2490;
 }
 
 void setup_custom_board_overrides() {
-    setupBoardHardwareTestOverrides();
-    custom_board_DefaultConfiguration = customBoardDefaultConfiguration;
+	setupBoardHardwareTestOverrides();
+	custom_board_DefaultConfiguration = customBoardDefaultConfiguration;
 }
