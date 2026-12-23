@@ -1,0 +1,3 @@
+nextRelease=
+platform=shogun_espe
+release=development
